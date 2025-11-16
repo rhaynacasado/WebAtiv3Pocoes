@@ -1,0 +1,11 @@
+{
+  "name": "PocoesSolucoes",
+  "version": "1.0.0",
+  "type": "module",
+  "dependencies": {
+    "express": "^4.19.2",
+    "sequelize": "^6.35.1",
+    "sqlite3": "^5.1.7",
+    "cors": "^2.8.5"
+  }
+}

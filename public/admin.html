@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Admin - Poções</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+
+<body>
+
+<!-- Header -->
+<header class="hero">
+  <div class="hero-content">
+    <h1>Administração da Loja</h1>
+    <p>Gerencie poções, estoques e atualizações mágicas</p>
+    <a class="nav-btn" href="index.html">Página da Loja</a>
+  </div>
+</header>
+
+<!-- Modal de login -->
+<div id="loginModal" class="modal">
+  <div class="modal-content">
+    <h2>Login Admin</h2>
+    <input id="user" placeholder="Usuário">
+    <input id="pass" placeholder="Senha" type="password">
+    <button onclick="fazerLogin()">Entrar</button>
+  </div>
+</div>
+
+<!-- Área de mensagens sobre cadastro de poção -->
+<div id="mensagem" class="msg"></div>
+
+<!-- Formulario de cadastro de poção -->
+<section class="formulario">
+  <h2 id="titulo-form">Cadastrar Poção</h2>
+
+  <div class="campo">
+    <label for="nome">Nome*</label>
+    <input id="nome" placeholder="Nome da poção" autocomplete="off">
+  </div>
+
+  <div class="campo">
+    <label for="descricao">Descrição</label>
+    <input id="descricao" placeholder="Breve descrição" autocomplete="off">
+  </div>
+
+  <div class="campo">
+    <label for="imagem">Imagem</label>
+    <input id="imagem" placeholder="URL da imagem" autocomplete="off">
+  </div>
+
+  <div class="campo">
+    <label for="preco">Preço*</label>
+    <input id="preco" placeholder="Valor em moedas" autocomplete="off">
+  </div>
+
+  <button id="btn-salvar" onclick="cadastrar()">Cadastrar</button>
+  <button id="btn-cancelar" style="display:none" onclick="cancelarEdicao()">Cancelar</button>
+</section>
+
+<!-- Lista de poções cadastradas -->
+<section id="pocoes-cadastradas" class="container">
+  <h2>Poções Cadastradas</h2>
+  <div id="lista-admin" class="grid"></div>
+</section>
+
+<script src="js/admin.js"></script>
+
+<!-- Script para ativação do modal de login -->
+<script>
+  if (localStorage.getItem("adminLogado") !== "true") {
+    document.getElementById("loginModal").style.display = "flex";
+  }
+</script>
+
+</body>
+</html>
